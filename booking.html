@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Appointment - Smile Dental Clinic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Smile Dental Clinic</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="booking.html">Book Appointment</a>
+        </nav>
+    </header>
+
+    <section class="container">
+        <h2>Book a New Appointment</h2>
+
+        <form id="bookingForm" action="/book" method="POST" class="form-box">
+            <label for="patientName">Patient Name (Letters only):</label>
+            <input
+                type="text"
+                id="patientName"
+                name="name"
+                required
+                pattern="[A-Za-z\s]+"
+                title="Please enter letters and spaces only (no numbers)"
+                placeholder="Enter your full name"
+            >
+
+            <label for="patientPhone">Phone Number (Up to 11 digits):</label>
+            <input
+                type="tel"
+                id="patientPhone"
+                name="phone"
+                required
+                maxlength="11"
+                pattern="[0-9]{11}"
+                title="Please enter an 11-digit phone number (numbers only)"
+                placeholder="01xxxxxxxxx"
+            >
+
+            <label for="doctorSelect">Choose Doctor:</label>
+            <select id="doctorSelect" name="doctor" required>
+                <option value="">-- Select a Doctor --</option>
+                <option value="Dr. Ahmed Mahmoud">Dr. Ahmed Mahmoud (Orthodontics)</option>
+                <option value="Dr. Sara Ali">Dr. Sara Ali (Cosmetic &amp; Implants)</option>
+                <option value="Dr. Karim Hassan">Dr. Karim Hassan (Root Canal)</option>
+            </select>
+
+            <label for="appointmentDate">Available Date:</label>
+            <input type="date" id="appointmentDate" name="date" required>
+
+            <label for="appointmentTime">Available Time:</label>
+            <select id="appointmentTime" name="time" required>
+                <option value="">-- Select a Time --</option>
+                <option value="10:00 AM">10:00 AM</option>
+                <option value="01:00 PM">01:00 PM</option>
+                <option value="06:00 PM">06:00 PM</option>
+                <option value="08:00 PM">08:00 PM</option>
+            </select>
+
+            <button type="submit" class="btn">Review &amp; Continue</button>
+        </form>
+    </section>
+
+</body>
+</html>
