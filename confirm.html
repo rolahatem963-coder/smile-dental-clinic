@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirm Appointment - Smile Dental Clinic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Smile Dental Clinic</h1>
+    </header>
+
+    <section class="container">
+        <div class="confirm-box">
+            <h2>Review Your Appointment Details</h2>
+            <p>Check your entered information carefully before confirming or canceling:</p>
+            <div id="bookingSummary" class="details">
+                <p><strong>Patient Name:</strong> <span id="showName">---</span></p>
+                <p><strong>Phone Number:</strong> <span id="showPhone">---</span></p>
+                <p><strong>Doctor:</strong> <span id="showDoctor">---</span></p>
+                <p><strong>Date:</strong> <span id="showDate">---</span></p>
+                <p><strong>Time:</strong> <span id="showTime">---</span></p>
+            </div>
+            <p id="statusMessage"></p>
+            <div class="buttons-group">
+                <button type="button" id="confirmBtn" class="btn">Confirm Booking</button>
+                <button type="button" id="cancelBtn" class="btn btn-cancel">Cancel Booking</button>
+            </div>
+            <br>
+            <a href="index.html">Back to Home</a>
+        </div>
+    </section>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        const renderBooking = (data) => {
+            document.getElementById("showName").textContent = data.name || "---";
+            document.getElementById("showPhone").textContent = data.phone || "---";
+            document.getElementById("showDoctor").textContent = data.doctor || "---";
+            document.getElementById("showDate").textContent = data.date || "---";
+            document.getElementById("showTime").textContent = data.time || "---";
+        };
+
+        const queryData = {
+            name: params.get("name"),
+            phone: params.get("phone"),
+            doctor: params.get("doctor"),
+            date: params.get("date"),
+            time: params.get("time")
+        };
+
+        if (queryData.name || queryData.phone || queryData.doctor || queryData.date || queryData.time) {
+            renderBooking(queryData);
+        } else {
+            fetch("/api/booking")
+                .then(res => res.json())
+                .then(data => renderBooking(data))
+                .catch(() => renderBooking({}));
+        }
+
+        const sendAction = (type) => {
+            fetch("/api/action", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: "type=" + encodeURIComponent(type)
+            })
+            .then(res => res.text())
+            .then(msg => {
+                document.getElementById("statusMessage").textContent = msg;
+                if (type === "cancel") {
+                    renderBooking({});
+                }
+            });
+        };
+
+        document.getElementById("confirmBtn").onclick = () => sendAction("confirm");
+        document.getElementById("cancelBtn").onclick = () => sendAction("cancel");
+    </script>
+</body>
+</html>
